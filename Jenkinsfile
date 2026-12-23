@@ -55,6 +55,7 @@ pipeline {
                 success {
                     echo 'Testing successful'
                     echo 'Generating test report in Jenkins'
+                    echo 'Publishing test report in Jenkins'
                     junit '**/target/surefire-reports/*.xml'
                 }
                 failure {
