@@ -2,7 +2,7 @@
 // as part of this pipeline we will build java code 
 // we will compile the code, review the code and test & package the code
 // we will also generate pmd report and test report and publish the reports in jenkins
-
+// post build after the 'Test the Code'
 pipeline {
     agent any // any represents current ec2 server where pipeline is running
  
