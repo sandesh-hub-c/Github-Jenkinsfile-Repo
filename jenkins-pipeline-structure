@@ -1,0 +1,62 @@
+// no code is written here 
+pipeline{
+// all code is written here
+
+agent {
+    // it is a mandatory block
+    // here we define VM where the pipeline will run
+    // name of the VM 
+}
+tools {
+    //This is optional block
+    //here we can define the tools which we want to use in our pipeline
+    //like maven,jdk, gradle, Ansible etc
+
+}
+
+parameters {
+    //this is optional block
+    //here we can define the parameters which will be passed to the pipeline
+    //like string, boolean, choice, etc
+    string(name: 'name', defaultValue: 'default value', description: 'This is a string parameter')
+    booleanParam(name: 'flag', defaultValue: true, description: 'This is a boolean parameter')
+    choice(name: 'choice', choices: ['option1', 'option2', 'option3'], description: 'This is a choice parameter')
+}
+environment {
+    //this is optional block
+    //here we can define the environment variables which will be used in our pipeline
+    //like PATH, JAVA_HOME, MAVEN_HOME, etc
+    PATH = "/usr/local/bin:/usr/bin:/bin"
+    JAVA_HOME = "/usr/lib/jvm/java-11-openjdk-amd64"
+}
+
+stages {
+    //this is mandatory block
+    //here we define the "stages" of our pipeline
+    //inside the stages block we can define multiple "stage" blocks
+    //each stages reperesents a single task which wil be executed in the pipeline
+    //every stage will have a name and "steps" block 
+    
+    stage('task1'){
+        //this is mandatory block
+        //here we define the steps of our stage
+        //inside the stage block we can define multiple steps
+        steps{
+            //this is mandatory block
+            //inside the steps block we can define multiple steps
+            //each step reperesents a single command which wil be executed in the pipeline
+            //we can write any command here like shell commands, maven commands, gradle commands, etc
+            echo 'Building....'
+        }
+    }
+    stage('task2'){
+        steps {
+            echo 'Testing..'
+        }
+    }
+    stage('task3'){ {
+        steps {
+            echo 'Deploying....'
+        }
+    }
+}
